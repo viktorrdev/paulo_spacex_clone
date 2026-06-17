@@ -1,0 +1,374 @@
+/* =====================================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ===================================================== */
+
+/* Remove margens e espaçamentos padrão dos elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS utilizadas em todo o projeto */
+:root {
+    --primary-color: #ffffff;
+    --accent-color: #005288; /* Azul institucional inspirado na SpaceX */
+    --bg-dark: #000000;
+    --bg-card: #0a0a0a;
+    --text-main: #ffffff;
+    --text-muted: #8e8e8e;
+    --border-soft: rgba(255, 255, 255, 0.1);
+    --hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Configuração geral da página */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+}
+
+#background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: -2;
+}
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    z-index: -1;
+}
+
+/* =====================================================
+   MENU LATERAL
+   ===================================================== */
+
+/* Estrutura principal do menu lateral */
+header {
+    width: 280px;
+    background-color: var(--bg-dark);
+    border-right: 1px solid var(--border-soft);
+    position: fixed;
+    height: 100vh;
+    overflow: visible;
+    z-index: 1000;
+    padding-top: 2rem;
+}
+
+/* Logo simulada criada via CSS */
+header::before {
+    content: "SPACEX";
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    padding: 2rem;
+    color: var(--text-main);
+}
+
+/* Espaçamento superior da navegação */
+nav {
+    margin-top: 1rem;
+}
+
+/* Remove marcadores da lista principal */
+nav > ul {
+    list-style: none;
+}
+
+/* Permite posicionamento relativo para os submenus */
+nav > ul > li {
+    position: relative;
+}
+
+/* Links principais do menu */
+nav > ul > li > a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 1rem 2rem;
+    display: block;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+}
+
+/* Efeito ao passar o mouse nos links principais */
+nav > ul > li:hover > a {
+    background-color: var(--hover-bg);
+    color: var(--text-muted);
+}
+
+
+/* =====================================================
+   SUBMENU
+   ===================================================== */
+
+/* Submenu exibido ao lado direito do menu principal */
+nav > ul > li > ul {
+    position: absolute;
+    left: 279px;
+    top: 0;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 20px 0 50px rgba(0,0,0,0.8);
+    min-width: 220px;
+}
+
+/* Exibe o submenu ao passar o mouse */
+nav > ul > li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Links internos do submenu */
+nav > ul > li > ul > li > a {
+    padding: 0.8rem 2rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    display: block;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+}
+
+/* Efeito hover dos links do submenu */
+nav > ul > li > ul > li > a:hover {
+    color: var(--text-main);
+    background-color: var(--hover-bg);
+}
+
+
+/* =====================================================
+   CONTEÚDO PRINCIPAL
+   ===================================================== */
+
+/* Área principal posicionada ao lado do menu */
+main {
+    margin-left: 280px;
+    padding: 0;
+    width: calc(100% - 280px);
+}
+
+/* Espaçamento interno das seções */
+section {
+    padding: 6rem 10%;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+/* Título principal das páginas */
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+/* Subtítulos */
+h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    letter-spacing: 4px;
+    font-weight: 400;
+}
+
+/* Parágrafos */
+p {
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+
+/* =====================================================
+   IMAGENS E FIGURAS
+   ===================================================== */
+
+/* Espaçamento das figuras */
+figure {
+    margin: 4rem 0;
+    width: 100%;
+}
+
+/* Configuração padrão das imagens */
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: brightness(0.8);
+    transition: filter 0.5s ease;
+}
+
+/* Aumenta o brilho da imagem ao passar o mouse */
+img:hover {
+    filter: brightness(1);
+}
+
+/* Legendas das imagens */
+figcaption {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   ASIDE
+   ===================================================== */
+
+aside {
+    margin: 4rem 10%;
+    padding: 2rem;
+
+    border: 1px solid var(--border-soft);
+
+    border-left: 4px solid var(--accent-color);
+
+    background-color: rgba(255, 255, 255, 0.03);
+
+    backdrop-filter: blur(4px);
+}
+
+aside h2 {
+    margin-bottom: 1rem;
+}
+
+aside p {
+    margin-bottom: 0;
+    max-width: 100%;
+}
+
+/* =====================================================
+   RODAPÉ
+   ===================================================== */
+
+/* Estrutura principal do rodapé */
+footer {
+    padding: 4rem 10%;
+    background-color: var(--bg-dark);
+    text-align: left;
+    border-top: 1px solid var(--border-soft);
+}
+
+/* Texto principal do rodapé */
+footer p {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+/* Informações de endereço */
+address {
+    font-style: normal;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Link dentro do endereço */
+address a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+/* Ajustes para tablets e celulares */
+@media (max-width: 991px) {
+
+    /* Altera o layout para coluna */
+    body {
+        flex-direction: column;
+    }
+
+    /* Menu deixa de ser lateral */
+    header {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 1rem 0;
+    }
+
+
+    /* Ajusta o espaçamento da logo */
+    header::before {
+        padding: 1rem 2rem;
+    }
+
+    /* Conteúdo ocupa toda a largura */
+    main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* Reduz o tamanho do título principal */
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Reorganiza o submenu para dispositivos móveis */
+    nav > ul > li > ul {
+        position: static;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        border: none;
+        width: 100%;
+        background-color: #050505;
+    }
+
+    aside {
+    margin: 2rem 5%;
+    padding: 1.5rem;
+}
+
+    /* Exibe o submenu ao passar o mouse */
+    nav > ul > li:hover > ul {
+        display: block;
+    }
+
+
+}

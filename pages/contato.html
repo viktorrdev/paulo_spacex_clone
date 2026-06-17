@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Define o documento como HTML5 -->
+
+<html lang="pt-br">
+<!-- Idioma principal da página -->
+
+<head>
+    <!-- Configuração de caracteres especiais -->
+    <meta charset="UTF-8">
+
+    <!-- Configuração de responsividade para dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>Contato | SpaceX</title>
+
+    <!-- Arquivo CSS principal -->
+    <link rel="stylesheet" href="../styles/index.css">
+
+    <!-- Arquivo CSS específico das páginas internas -->
+    <link rel="stylesheet" href="../styles/pages.css">
+
+    <!-- Script responsável pela lógica do formulário -->
+    <script src="../scripts/formulario.js" defer></script>
+</head>
+
+<body>
+
+    <video autoplay muted loop id="background-video">
+        <source src="../videos/black-hole.mp4" type="video/mp4">
+    </video>
+
+    <!-- Cabeçalho principal do site -->
+    <header>
+
+        <!-- Menu de navegação -->
+        <nav>
+            <ul>
+
+                <!-- Link para a página inicial -->
+                <li><a href="../index.html">Home</a></li>
+
+                <!-- Menu com submenu de missões/foguetes -->
+                <li>
+                    <a href="home.html">Missão</a>
+
+                    <ul>
+                        <li><a href="foguetes.html">Falcon 9</a></li>
+                        <li><a href="foguetes.html">Falcon Heavy</a></li>
+                        <li><a href="foguetes.html">Starship</a></li>
+                    </ul>
+                </li>
+
+                <!-- Página sobre liderança -->
+                <li><a href="elon.html">Liderança</a></li>
+
+                <!-- Página de contato -->
+                <li><a href="contato.html">Contato</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main>
+
+        <section>
+
+            <!-- Título da página -->
+            <h1>Contato</h1>
+
+            <!-- Texto explicativo -->
+            <p>
+                Para consultas de mídia, parcerias ou informações sobre lançamentos,
+                utilize o canal oficial abaixo.
+            </p>
+
+            <!-- Formulário de contato -->
+            <form>
+
+                <!-- Agrupamento dos campos do formulário -->
+                <fieldset>
+
+                    <!-- Campo nome -->
+                    <label>Nome</label>
+                    <input type="text" name="nome" required>
+
+                    <!-- Campo e-mail -->
+                    <label>E-mail</label>
+                    <input type="email" name="email" required>
+
+                    <!-- Campo data de nascimento -->
+                    <label>Data de Nascimento</label>
+                    <input type="date" name="data" required>
+
+                    <!-- Lista de assuntos disponíveis -->
+                    <label>Assunto</label>
+                    <select name="interesse">
+
+                        <option value="Imprensa">Imprensa</option>
+                        <option value="Comercial">Lançamentos Comerciais</option>
+                        <option value="Starlink">Starlink</option>
+                        <option value="Carreira">Carreiras</option>
+
+                    </select>
+
+                    <!-- Campo de mensagem -->
+                    <label>Mensagem</label>
+                    <textarea name="mensagem" rows="4"></textarea>
+
+                    <!-- Botão para enviar o formulário -->
+                    <button type="submit">Enviar</button>
+
+                    <!-- Botão para limpar os campos -->
+                    <button type="reset">Limpar</button>
+
+                </fieldset>
+            </form>
+
+            <!-- Área onde os dados enviados serão exibidos via JavaScript -->
+            <article>
+                <!-- Resultado via JS -->
+            </article>
+
+        </section>
+
+        <!-- Rodapé da página -->
+        <footer>
+
+            <!-- Direitos autorais -->
+            <p>SpaceX &copy; 2026</p>
+
+            <!-- Informações de contato -->
+            <address>
+                Rocket Road, Hawthorne, CA
+                <a href="mailto:media@spacex.com">media@spacex.com</a>
+            </address>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
